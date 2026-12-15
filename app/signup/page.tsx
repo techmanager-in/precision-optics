@@ -105,7 +105,7 @@ function SignupContent() {
         });
       } else if (deliveredChannel === "whatsapp") {
         toast.success("WhatsApp verification code sent", {
-          description: `6-digit atelier code sent to your WhatsApp at +91 ${cleanPhone.slice(-10)}.`,
+          description: `6-digit verification code sent to your WhatsApp at +91 ${cleanPhone.slice(-10)}.`,
         });
       } else {
         toast.success("SMS verification code sent", {
@@ -145,7 +145,7 @@ function SignupContent() {
       setActiveChannel(newChannel);
       setResendTimer(data.cooldown || 30);
       toast.success(`Verification code dispatched via ${newChannel === "whatsapp" ? "WhatsApp" : "SMS"}`, {
-        description: `Check +91 ${cleanPhone.slice(-10)} for your 6-digit atelier code.`,
+        description: `Check +91 ${cleanPhone.slice(-10)} for your 6-digit verification code.`,
       });
     } catch {
       toast.error(`Unable to connect to ${newChannel.toUpperCase()} gateway`);
@@ -246,8 +246,8 @@ function SignupContent() {
 
       loginWithPhone(cleanPhone, data.user, data.orders);
 
-      toast.success("Welcome to Precision Optics Atelier", {
-        description: `Account created successfully for ${name.trim()}. Welcome to the atelier.`,
+      toast.success("Welcome to Precision Optics", {
+        description: `Account created successfully for ${name.trim()}.`,
       });
 
       router.push(returnUrl);
@@ -261,26 +261,26 @@ function SignupContent() {
   return (
     <div className="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-[#FAF7F2]">
       <div className="w-full max-w-md bg-white border border-[#EBE6DF] rounded-[28px] p-7 sm:p-9 shadow-xl relative animate-in fade-in zoom-in-95 duration-200">
-        {/* Atelier Crest Pill */}
+        {/* Brand Crest Pill */}
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF3EB] border border-[#E8DCCF] text-[10px] font-extrabold uppercase tracking-widest text-[#C86A28] mb-4">
           <Award className="w-3 h-3 text-[#C86A28]" />
-          <span>ATELIER PATRON MEMBERSHIP</span>
+          <span>PRECISION OPTICS</span>
         </div>
 
         {/* Title */}
         <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#2A1E17] tracking-tight mb-2">
           Join Precision Optics
         </h1>
-        <p className="text-xs text-stone-500 mb-5 font-normal leading-relaxed">
-          Create your atelier profile to access clinical Zeiss lens customizer, laboratory tracking, and bespoke eyewear care.
+        <p className="text-xs sm:text-[13px] text-stone-500 mb-5 font-normal leading-relaxed">
+          Create your Precision Optics account to save prescriptions, track lab orders, and manage eyewear care.
         </p>
 
-        {/* Atelier Care Privileges Card (Clinical Perks Instead of Fake Points) */}
+        {/* Member Benefits Card */}
         <div className="p-3 rounded-2xl bg-[#FAF3EB] border border-[#E8DCCF] mb-6 flex items-start gap-2.5">
           <Sparkles className="w-4 h-4 text-[#C86A28] shrink-0 mt-0.5" />
           <div className="text-[11px] text-stone-700 leading-snug">
-            <span className="font-bold text-[#2A1E17] block mb-0.5">Atelier Care Privileges</span>
-            <span>Digital Zeiss Prescription Vault, Real-Time Lab Assembly Tracking, and Concierge Optical Care.</span>
+            <span className="font-bold text-[#2A1E17] block mb-0.5">Member Benefits</span>
+            <span>Digital Zeiss Prescription Vault, Real-Time Lab Tracking, and Concierge Optical Care.</span>
           </div>
         </div>
 
@@ -442,14 +442,14 @@ function SignupContent() {
             </form>
 
             {/* Switch to Sign In */}
-            <div className="pt-4 border-t border-[#E8DCCF]/80 text-center">
+            <div className="pt-4 border-t border-[#EBE6DF] text-center">
               <p className="text-xs text-stone-600">
-                Already an atelier member?{" "}
+                Already have a Precision Optics account?{" "}
                 <Link
                   href={`/login?returnUrl=${encodeURIComponent(returnUrl)}`}
                   className="font-bold text-[#C86A28] hover:underline"
                 >
-                  Sign In to Account
+                  Sign In
                 </Link>
               </p>
             </div>
@@ -492,7 +492,7 @@ function SignupContent() {
             {/* 6-Digit Verification Input Boxes */}
             <div>
               <label className="text-xs font-extrabold uppercase tracking-wider text-stone-700 block mb-3 text-center">
-                ENTER 6-DIGIT ATELIER CODE
+                ENTER 6-DIGIT VERIFICATION CODE
               </label>
               <div className="flex justify-center gap-2 sm:gap-2.5" onPaste={handlePaste}>
                 {otp.map((digit, idx) => (
@@ -567,7 +567,7 @@ function SignupContent() {
                   </span>
                 ) : (
                   <>
-                    <span>Activate Account & Enter Atelier</span>
+                    <span>Verify &amp; Create Account</span>
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}

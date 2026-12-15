@@ -142,7 +142,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         });
       } else if (deliveredChannel === "whatsapp") {
         toast.success("WhatsApp verification code sent", {
-          description: `6-digit atelier code sent to your WhatsApp at +91 ${cleanPhone.slice(-10)}.`,
+          description: `6-digit verification code sent to your WhatsApp at +91 ${cleanPhone.slice(-10)}.`,
         });
       } else {
         toast.success("SMS verification code sent", {
@@ -182,7 +182,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       setActiveChannel(newChannel);
       setResendTimer(data.cooldown || 30);
       toast.success(`Verification code dispatched via ${newChannel === "whatsapp" ? "WhatsApp" : "SMS"}`, {
-        description: `Check +91 ${cleanPhone.slice(-10)} for your 6-digit atelier code.`,
+        description: `Check +91 ${cleanPhone.slice(-10)} for your 6-digit verification code.`,
       });
     } catch {
       toast.error(`Unable to connect to ${newChannel.toUpperCase()} gateway`);
@@ -286,7 +286,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
       loginWithPhone(cleanPhone, data.user, data.orders);
 
-      toast.success("Welcome to Precision Optics Atelier", {
+      toast.success("Welcome to Precision Optics", {
         description: `Signed in as ${data.user?.name || `+91 ${cleanPhone.slice(-10)}`}`,
       });
 
@@ -320,33 +320,33 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           <X className="w-5 h-5" />
         </button>
 
-        {/* Atelier Crest Pill */}
+        {/* Brand Crest Pill */}
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF3EB] border border-[#E8DCCF] text-[10px] font-extrabold uppercase tracking-widest text-[#C86A28] mb-3">
           <Lock className="w-3 h-3 text-[#C86A28]" />
-          <span>BESPOKE ATELIER ACCESS</span>
+          <span>PRECISION OPTICS</span>
         </div>
 
         {/* Title & Description */}
-        <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 tracking-tight mb-1.5">
-          {authType === "signin" ? "Sign In to Atelier" : "Join Precision Optics"}
+        <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#2A1E17] tracking-tight mb-1.5">
+          {authType === "signin" ? "Sign In to Precision Optics" : "Join Precision Optics"}
         </h2>
-        <p className="text-xs text-stone-500 mb-5 font-normal leading-relaxed">
+        <p className="text-xs sm:text-[13px] text-stone-500 mb-5 font-normal leading-relaxed">
           {authType === "signin"
-            ? "Instant passwordless authentication via OTP. Access your bespoke orders, Zeiss lens prescriptions, and privileges."
-            : "Create your personal atelier profile to preserve clinical optical prescriptions and laboratory tracking."}
+            ? "Enter your mobile number to receive a one-time code and access your orders and prescriptions."
+            : "Create your Precision Optics account to save prescriptions and track your orders."}
         </p>
 
         {!isOtpSent ? (
           <div className="space-y-4">
             {/* Mode Switcher: Sign In vs Create Account */}
-            <div className="flex rounded-xl bg-stone-100/80 p-1 border border-stone-200/60">
+            <div className="flex rounded-xl bg-[#FAF7F2] p-1 border border-[#E8DCCF]">
               <button
                 type="button"
                 onClick={() => setAuthType("signin")}
                 className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                   authType === "signin"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-500 hover:text-stone-800"
+                    ? "bg-white text-[#2A1E17] shadow-xs border border-[#EBE6DF]"
+                    : "text-stone-500 hover:text-[#2A1E17]"
                 }`}
               >
                 Sign In
@@ -356,8 +356,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 onClick={() => setAuthType("signup")}
                 className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                   authType === "signup"
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-500 hover:text-stone-800"
+                    ? "bg-white text-[#2A1E17] shadow-xs border border-[#EBE6DF]"
+                    : "text-stone-500 hover:text-[#2A1E17]"
                 }`}
               >
                 Create Account
@@ -365,72 +365,36 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </div>
 
             <form onSubmit={(e) => handleSendOtp(channel, e)} className="space-y-3.5">
-              {/* Channel Selector: WhatsApp OTP (Default/Recommended) vs SMS OTP */}
+              {/* Clean Segmented Channel Switcher */}
               <div>
                 <label className="text-[10px] font-extrabold uppercase tracking-wider text-stone-500 block mb-1.5">
-                  VERIFICATION CHANNEL
+                  SEND VERIFICATION VIA
                 </label>
-                <div className="grid grid-cols-2 gap-2">
-                  {/* WhatsApp Option (Primary & Pre-selected) */}
+                <div className="grid grid-cols-2 p-1 rounded-xl bg-[#FAF7F2] border border-[#E8DCCF]">
                   <button
                     type="button"
                     onClick={() => setChannel("whatsapp")}
-                    className={`p-2.5 rounded-xl border text-left flex items-center gap-2.5 transition-all cursor-pointer relative ${
+                    className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                       channel === "whatsapp"
-                        ? "bg-emerald-50/70 border-emerald-500 ring-2 ring-emerald-500/20 text-emerald-950 shadow-2xs"
-                        : "bg-white border-[#E8DCCF] text-stone-600 hover:bg-stone-50"
+                        ? "bg-white text-[#2A1E17] shadow-xs border border-[#EBE6DF]"
+                        : "text-stone-500 hover:text-[#2A1E17]"
                     }`}
                   >
-                    <div
-                      className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
-                        channel === "whatsapp"
-                          ? "bg-emerald-600 text-white shadow-2xs"
-                          : "bg-stone-100 text-stone-600"
-                      }`}
-                    >
-                      <MessageSquare className="w-3.5 h-3.5" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1">
-                        <span className="text-xs font-bold truncate">WhatsApp</span>
-                      </div>
-                      <span className="text-[10px] font-semibold text-emerald-700 block truncate">
-                        Primary / Instant
-                      </span>
-                    </div>
-                    {channel === "whatsapp" && (
-                      <div className="w-2 h-2 rounded-full bg-emerald-600 shrink-0" />
-                    )}
+                    <MessageSquare className={`w-3.5 h-3.5 ${channel === "whatsapp" ? "text-emerald-600" : "text-stone-400"}`} />
+                    <span>WhatsApp</span>
                   </button>
 
-                  {/* SMS Option */}
                   <button
                     type="button"
                     onClick={() => setChannel("sms")}
-                    className={`p-2.5 rounded-xl border text-left flex items-center gap-2.5 transition-all cursor-pointer relative ${
+                    className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                       channel === "sms"
-                        ? "bg-blue-50/70 border-blue-500 ring-2 ring-blue-500/20 text-blue-950 shadow-2xs"
-                        : "bg-white border-[#E8DCCF] text-stone-600 hover:bg-stone-50"
+                        ? "bg-white text-[#2A1E17] shadow-xs border border-[#EBE6DF]"
+                        : "text-stone-500 hover:text-[#2A1E17]"
                     }`}
                   >
-                    <div
-                      className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
-                        channel === "sms"
-                          ? "bg-blue-600 text-white shadow-2xs"
-                          : "bg-stone-100 text-stone-600"
-                      }`}
-                    >
-                      <Smartphone className="w-3.5 h-3.5" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <span className="text-xs font-bold block truncate">SMS OTP</span>
-                      <span className="text-[10px] text-stone-500 block truncate">
-                        Direct Mobile
-                      </span>
-                    </div>
-                    {channel === "sms" && (
-                      <div className="w-2 h-2 rounded-full bg-blue-600 shrink-0" />
-                    )}
+                    <Smartphone className={`w-3.5 h-3.5 ${channel === "sms" ? "text-[#C86A28]" : "text-stone-400"}`} />
+                    <span>SMS OTP</span>
                   </button>
                 </div>
               </div>
@@ -447,7 +411,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Enter full name"
                     required
-                    className="w-full text-stone-900 font-semibold text-sm outline-none bg-transparent placeholder:text-stone-400 placeholder:font-normal py-0.5"
+                    className="w-full text-[#2A1E17] font-semibold text-sm outline-none bg-transparent placeholder:text-stone-400 placeholder:font-normal py-0.5"
                   />
                 </div>
               )}
@@ -455,20 +419,20 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               {/* Mobile Number Input */}
               <div>
                 <div className="flex items-center border border-[#E8DCCF] rounded-xl overflow-hidden focus-within:border-[#C86A28] focus-within:ring-2 focus-within:ring-[#C86A28]/20 transition-all bg-white">
-                  <div className="px-4 py-3 bg-stone-50 border-r border-[#E8DCCF] text-stone-700 font-bold text-sm select-none flex items-center gap-1.5">
-                    <span>+91</span>
+                  <div className="px-4 py-3 bg-[#FAF7F2] border-r border-[#E8DCCF] text-[#2A1E17] font-bold text-sm select-none">
+                    +91
                   </div>
                   <div className="flex-1 px-3.5 py-1.5 flex flex-col justify-center relative">
                     <label className="text-[10px] font-extrabold uppercase tracking-wider text-stone-500">
-                      10-DIGIT MOBILE NUMBER *
+                      MOBILE NUMBER
                     </label>
                     <input
                       type="tel"
                       value={phone}
                       maxLength={10}
                       onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
-                      placeholder="Enter mobile number"
-                      className="w-full text-stone-900 font-semibold text-sm outline-none bg-transparent placeholder:text-stone-400 placeholder:font-normal font-mono"
+                      placeholder="10-digit mobile number"
+                      className="w-full text-[#2A1E17] font-semibold text-sm outline-none bg-transparent placeholder:text-stone-400 placeholder:font-normal font-mono"
                       autoFocus
                     />
                     {phone && (
@@ -476,31 +440,20 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         type="button"
                         onClick={() => setPhone("")}
                         className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 p-1 cursor-pointer"
+                        aria-label="Clear mobile number"
                       >
                         <X className="w-4 h-4" />
                       </button>
                     )}
                   </div>
                 </div>
-
-                {channel === "whatsapp" ? (
-                  <div className="flex items-center gap-1.5 text-[11px] text-emerald-800 bg-emerald-50 border border-emerald-200/80 rounded-lg px-3 py-1.5 mt-2">
-                    <MessageSquare className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span>Code will be delivered directly to your WhatsApp app</span>
-                  </div>
-                ) : (
-                  <div className="flex items-center gap-1.5 text-[11px] text-blue-800 bg-blue-50 border border-blue-200/80 rounded-lg px-3 py-1.5 mt-2">
-                    <Smartphone className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                    <span>Code will be dispatched via standard cellular SMS</span>
-                  </div>
-                )}
               </div>
 
-              {/* Atelier Care Privileges Card (No Points Disclaimer) */}
+              {/* Member Benefits Card */}
               {authType === "signup" && (
                 <div className="p-2.5 rounded-xl bg-[#FAF3EB] border border-[#E8DCCF] flex items-center gap-2 text-[11px] text-stone-700">
                   <Sparkles className="w-4 h-4 text-[#C86A28] shrink-0" />
-                  <span>Digital Zeiss Prescription Vault, Real-Time Lab Tracking & Concierge Care.</span>
+                  <span>Digital Zeiss Prescription Vault, Order Tracking &amp; Concierge Care.</span>
                 </div>
               )}
 
@@ -508,22 +461,17 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <button
                 type="submit"
                 disabled={isLoadingOtp}
-                className="w-full bg-[#1C1917] hover:bg-black text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-sm transition-all duration-200 cursor-pointer active:scale-95 text-center flex items-center justify-center gap-2 disabled:opacity-50 mt-1"
+                className="w-full bg-[#2A1E17] hover:bg-[#1C1410] text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-sm transition-all duration-200 cursor-pointer active:scale-[0.99] text-center flex items-center justify-center gap-2 disabled:opacity-50 mt-1"
               >
                 {isLoadingOtp ? (
                   <span className="flex items-center gap-2">
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    Dispatching Code...
+                    Sending Code...
                   </span>
                 ) : (
                   <>
-                    {channel === "whatsapp" ? (
-                      <MessageSquare className="w-4 h-4 text-emerald-400" />
-                    ) : (
-                      <Smartphone className="w-4 h-4 text-blue-300" />
-                    )}
                     <span>
-                      {channel === "whatsapp" ? "Get WhatsApp OTP" : "Get SMS OTP"}
+                      {channel === "whatsapp" ? "Continue with WhatsApp" : "Continue with SMS"}
                     </span>
                     <ArrowRight className="w-4 h-4" />
                   </>
@@ -569,7 +517,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             {/* 6-Digit Verification Input Boxes */}
             <div>
               <label className="text-xs font-extrabold uppercase tracking-wider text-stone-700 block mb-3 text-center">
-                ENTER 6-DIGIT ATELIER CODE
+                ENTER 6-DIGIT VERIFICATION CODE
               </label>
               <div className="flex justify-center gap-2 sm:gap-2.5" onPaste={handlePaste}>
                 {otp.map((digit, idx) => (

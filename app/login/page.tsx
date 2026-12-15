@@ -97,7 +97,7 @@ function LoginContent() {
         });
       } else if (deliveredChannel === "whatsapp") {
         toast.success("WhatsApp verification code sent", {
-          description: `Check your WhatsApp for the 6-digit atelier code sent to +91 ${cleanPhone.slice(-10)}.`,
+          description: `Check your WhatsApp for the 6-digit verification code sent to +91 ${cleanPhone.slice(-10)}.`,
         });
       } else {
         toast.success("SMS verification code sent", {
@@ -137,7 +137,7 @@ function LoginContent() {
       setActiveChannel(newChannel);
       setResendTimer(data.cooldown || 30);
       toast.success(`Verification code dispatched via ${newChannel === "whatsapp" ? "WhatsApp" : "SMS"}`, {
-        description: `Check +91 ${cleanPhone.slice(-10)} for your 6-digit atelier code.`,
+        description: `Check +91 ${cleanPhone.slice(-10)} for your 6-digit verification code.`,
       });
     } catch {
       toast.error(`Unable to connect to ${newChannel.toUpperCase()} gateway`);
@@ -237,7 +237,7 @@ function LoginContent() {
 
       loginWithPhone(cleanPhone, data.user, data.orders);
 
-      toast.success("Welcome to Precision Optics Atelier", {
+      toast.success("Welcome to Precision Optics", {
         description: `Signed in as ${data.user?.name || `+91 ${cleanPhone.slice(-10)}`}`,
       });
 
@@ -252,87 +252,53 @@ function LoginContent() {
   return (
     <div className="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-[#FAF7F2]">
       <div className="w-full max-w-md bg-white border border-[#EBE6DF] rounded-[28px] p-7 sm:p-9 shadow-xl relative animate-in fade-in zoom-in-95 duration-200">
-        {/* Atelier Crest Pill */}
+        {/* Brand Crest Pill */}
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF3EB] border border-[#E8DCCF] text-[10px] font-extrabold uppercase tracking-widest text-[#C86A28] mb-4">
           <Lock className="w-3 h-3 text-[#C86A28]" />
-          <span>BESPOKE ATELIER ACCESS</span>
+          <span>PRECISION OPTICS</span>
         </div>
 
         {/* Title */}
         <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#2A1E17] tracking-tight mb-2">
-          Sign In to Atelier
+          Sign In to Precision Optics
         </h1>
-        <p className="text-xs text-stone-500 mb-6 font-normal leading-relaxed">
-          Instant passwordless access via mobile OTP. Access your bespoke orders, Zeiss lens prescriptions, and privileges.
+        <p className="text-xs sm:text-[13px] text-stone-500 mb-6 font-normal leading-relaxed">
+          Enter your mobile number to receive a one-time code and access your orders and prescriptions.
         </p>
 
         {!isOtpSent ? (
-          <div className="space-y-4">
+          <div className="space-y-5">
             <form onSubmit={(e) => handleSendOtp(channel, e)} className="space-y-4">
-              {/* Channel Selector: WhatsApp OTP (Default/Recommended) vs SMS OTP */}
+              {/* Clean Segmented Channel Switcher */}
               <div>
                 <label className="text-[10px] font-extrabold uppercase tracking-wider text-stone-500 block mb-1.5">
-                  VERIFICATION CHANNEL
+                  SEND VERIFICATION VIA
                 </label>
-                <div className="grid grid-cols-2 gap-2.5">
-                  {/* WhatsApp Option (Primary & Pre-selected) */}
+                <div className="grid grid-cols-2 p-1 rounded-xl bg-[#FAF7F2] border border-[#E8DCCF]">
                   <button
                     type="button"
                     onClick={() => setChannel("whatsapp")}
-                    className={`p-3 rounded-xl border text-left flex items-center gap-2.5 transition-all cursor-pointer relative ${
+                    className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                       channel === "whatsapp"
-                        ? "bg-emerald-50/70 border-emerald-500 ring-2 ring-emerald-500/20 text-emerald-950 shadow-2xs"
-                        : "bg-white border-[#E8DCCF] text-stone-600 hover:bg-stone-50"
+                        ? "bg-white text-[#2A1E17] shadow-xs border border-[#EBE6DF]"
+                        : "text-stone-500 hover:text-[#2A1E17]"
                     }`}
                   >
-                    <div
-                      className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
-                        channel === "whatsapp"
-                          ? "bg-emerald-600 text-white shadow-2xs"
-                          : "bg-stone-100 text-stone-600"
-                      }`}
-                    >
-                      <MessageSquare className="w-3.5 h-3.5" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <span className="text-xs font-bold truncate block">WhatsApp</span>
-                      <span className="text-[10px] font-semibold text-emerald-700 block truncate">
-                        Primary / Instant
-                      </span>
-                    </div>
-                    {channel === "whatsapp" && (
-                      <div className="w-2 h-2 rounded-full bg-emerald-600 shrink-0" />
-                    )}
+                    <MessageSquare className={`w-3.5 h-3.5 ${channel === "whatsapp" ? "text-emerald-600" : "text-stone-400"}`} />
+                    <span>WhatsApp</span>
                   </button>
 
-                  {/* SMS Option */}
                   <button
                     type="button"
                     onClick={() => setChannel("sms")}
-                    className={`p-3 rounded-xl border text-left flex items-center gap-2.5 transition-all cursor-pointer relative ${
+                    className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                       channel === "sms"
-                        ? "bg-blue-50/70 border-blue-500 ring-2 ring-blue-500/20 text-blue-950 shadow-2xs"
-                        : "bg-white border-[#E8DCCF] text-stone-600 hover:bg-stone-50"
+                        ? "bg-white text-[#2A1E17] shadow-xs border border-[#EBE6DF]"
+                        : "text-stone-500 hover:text-[#2A1E17]"
                     }`}
                   >
-                    <div
-                      className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
-                        channel === "sms"
-                          ? "bg-blue-600 text-white shadow-2xs"
-                          : "bg-stone-100 text-stone-600"
-                      }`}
-                    >
-                      <Smartphone className="w-3.5 h-3.5" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <span className="text-xs font-bold block truncate">SMS OTP</span>
-                      <span className="text-[10px] text-stone-500 block truncate">
-                        Direct Mobile
-                      </span>
-                    </div>
-                    {channel === "sms" && (
-                      <div className="w-2 h-2 rounded-full bg-blue-600 shrink-0" />
-                    )}
+                    <Smartphone className={`w-3.5 h-3.5 ${channel === "sms" ? "text-[#C86A28]" : "text-stone-400"}`} />
+                    <span>SMS OTP</span>
                   </button>
                 </div>
               </div>
@@ -340,20 +306,20 @@ function LoginContent() {
               {/* Mobile Number Input */}
               <div>
                 <div className="flex items-center border border-[#E8DCCF] rounded-xl overflow-hidden focus-within:border-[#C86A28] focus-within:ring-2 focus-within:ring-[#C86A28]/20 transition-all bg-white">
-                  <div className="px-4 py-3.5 bg-stone-50 border-r border-[#E8DCCF] text-stone-700 font-bold text-sm select-none flex items-center gap-1.5">
-                    <span>+91</span>
+                  <div className="px-4 py-3.5 bg-[#FAF7F2] border-r border-[#E8DCCF] text-[#2A1E17] font-bold text-sm select-none">
+                    +91
                   </div>
                   <div className="flex-1 px-3.5 py-1.5 flex flex-col justify-center relative">
                     <label className="text-[10px] font-extrabold uppercase tracking-wider text-stone-500">
-                      10-DIGIT MOBILE NUMBER *
+                      MOBILE NUMBER
                     </label>
                     <input
                       type="tel"
                       value={phone}
                       maxLength={10}
                       onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
-                      placeholder="Enter mobile number"
-                      className="w-full text-stone-900 font-semibold text-sm outline-none bg-transparent placeholder:text-stone-400 placeholder:font-normal font-mono"
+                      placeholder="10-digit mobile number"
+                      className="w-full text-[#2A1E17] font-semibold text-sm outline-none bg-transparent placeholder:text-stone-400 placeholder:font-normal font-mono"
                       autoFocus
                     />
                     {phone && (
@@ -361,46 +327,30 @@ function LoginContent() {
                         type="button"
                         onClick={() => setPhone("")}
                         className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 p-1 cursor-pointer"
+                        aria-label="Clear mobile number"
                       >
                         <X className="w-4 h-4" />
                       </button>
                     )}
                   </div>
                 </div>
-
-                {channel === "whatsapp" ? (
-                  <div className="flex items-center gap-1.5 text-[11px] text-emerald-800 bg-emerald-50 border border-emerald-200/80 rounded-lg px-3 py-1.5 mt-2">
-                    <MessageSquare className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span>Code will be delivered directly to your WhatsApp app</span>
-                  </div>
-                ) : (
-                  <div className="flex items-center gap-1.5 text-[11px] text-blue-800 bg-blue-50 border border-blue-200/80 rounded-lg px-3 py-1.5 mt-2">
-                    <Smartphone className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                    <span>Code will be dispatched via standard cellular SMS</span>
-                  </div>
-                )}
               </div>
 
               {/* Primary CTA */}
               <button
                 type="submit"
                 disabled={isLoadingOtp}
-                className="w-full bg-[#1C1917] hover:bg-black text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-sm transition-all duration-200 cursor-pointer active:scale-95 text-center flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full bg-[#2A1E17] hover:bg-[#1C1410] text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-sm transition-all duration-200 cursor-pointer active:scale-[0.99] text-center flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {isLoadingOtp ? (
                   <span className="flex items-center gap-2">
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    Dispatching Code...
+                    Sending Code...
                   </span>
                 ) : (
                   <>
-                    {channel === "whatsapp" ? (
-                      <MessageSquare className="w-4 h-4 text-emerald-400" />
-                    ) : (
-                      <Smartphone className="w-4 h-4 text-blue-300" />
-                    )}
                     <span>
-                      {channel === "whatsapp" ? "Get WhatsApp OTP" : "Get SMS OTP"}
+                      {channel === "whatsapp" ? "Continue with WhatsApp" : "Continue with SMS"}
                     </span>
                     <ArrowRight className="w-4 h-4" />
                   </>
@@ -409,14 +359,14 @@ function LoginContent() {
             </form>
 
             {/* Switch to Sign Up */}
-            <div className="pt-4 border-t border-[#E8DCCF]/80 text-center">
+            <div className="pt-4 border-t border-[#EBE6DF] text-center">
               <p className="text-xs text-stone-600">
                 New to Precision Optics?{" "}
                 <Link
                   href={`/signup?returnUrl=${encodeURIComponent(returnUrl)}`}
                   className="font-bold text-[#C86A28] hover:underline"
                 >
-                  Create an Atelier Account
+                  Create an Account
                 </Link>
               </p>
             </div>
@@ -459,7 +409,7 @@ function LoginContent() {
             {/* 6-Digit Verification Input Boxes */}
             <div>
               <label className="text-xs font-extrabold uppercase tracking-wider text-stone-700 block mb-3 text-center">
-                ENTER 6-DIGIT ATELIER CODE
+                ENTER 6-DIGIT VERIFICATION CODE
               </label>
               <div className="flex justify-center gap-2 sm:gap-2.5" onPaste={handlePaste}>
                 {otp.map((digit, idx) => (
@@ -534,7 +484,7 @@ function LoginContent() {
                   </span>
                 ) : (
                   <>
-                    <span>Verify & Enter Atelier</span>
+                    <span>Verify &amp; Sign In</span>
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}

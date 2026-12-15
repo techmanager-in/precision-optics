@@ -312,14 +312,14 @@ function AccountDashboardContent() {
           </div>
 
           <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FAF7F2] border border-[#E8DCCF] text-[10px] font-extrabold uppercase tracking-widest text-[#C86A28] mb-3">
-            ATELIER VERIFICATION
+            PRECISION OPTICS
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 tracking-tight mb-2">
-            Patron Portal Sign In
+          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#2A1E17] tracking-tight mb-2">
+            Sign In to Precision Optics
           </h1>
           <p className="text-xs text-stone-500 mb-8 leading-relaxed">
-            Please enter your registered mobile number to access your bespoke orders, certified prescriptions, and atelier privileges.
+            Enter your registered mobile number to access your orders and saved prescriptions.
           </p>
 
           {!gateOtpSent ? (
