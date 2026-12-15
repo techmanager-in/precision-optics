@@ -481,8 +481,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 </button>
                 {openAccordions.about && (
                   <div className="pt-3.5 pb-1 text-xs sm:text-sm leading-relaxed text-stone-600 font-normal animate-in fade-in duration-200">
-                    Precision Optics is India&apos;s premier luxury optical boutique. Since 1998,
-                    we have curated the world&apos;s most prestigious eyewear houses, delivering
+                    Precision Optics is India&apos;s premier luxury optical boutique,
+                    curating the world&apos;s most prestigious eyewear houses and delivering
                     master craftsmanship, state-of-the-art vision care, and bespoke optical solutions
                     engineered with European optical precision.
                   </div>

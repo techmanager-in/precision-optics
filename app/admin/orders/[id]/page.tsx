@@ -1138,12 +1138,12 @@ export default function AdminOrderDetailPage() {
               Precision Optics
             </h1>
             <p className="text-xs tracking-widest uppercase font-semibold text-stone-700">
-              Luxury Eyewear Atelier & Clinical Optometry • Estd. 1969
+              Luxury Eyewear Atelier & Clinical Optometry
             </p>
             <p className="text-[11px] text-stone-600 mt-1 max-w-md">
-              Regd. Office: JMD Regent Arcade, Sector 104, Golf Course Road, Gurugram, Haryana - 122002
+              Regd. Office: JMD Arcade, B-101, Hazipur, Sector 104, Noida, Uttar Pradesh - 201304
               <br />
-              GSTIN: 06AAACP1234F1Z8 | CIN: U33201HR1969PTC091240 | concierge@precisionoptics.in
+              GSTIN: 06AAACP1234F1Z8 | concierge@precisionoptics.in
             </p>
           </div>
           <div className="text-right">

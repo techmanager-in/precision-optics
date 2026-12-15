@@ -162,7 +162,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
             PRIVACY POLICY
           </h1>
           <p className="text-xs sm:text-sm text-stone-500 max-w-2xl mx-auto leading-relaxed">
-            Effective Date: September 2026 | Precision Optics Private Limited (Estd. 1969)
+            Effective Date: September 2026 | Precision Optics Private Limited
           </p>
         </div>
 

@@ -32,7 +32,7 @@ export const OrderSuccessModal: React.FC<OrderSuccessModalProps> = ({
             <CheckCircle2 className="w-8 h-8" />
           </div>
           <span className="text-[10px] font-bold text-[#C85A1B] uppercase tracking-widest block">
-            ESTD. 1969 • PRECISION OPTICS
+            PRECISION OPTICS ATELIER
           </span>
           <h2 className="font-serif text-2xl font-bold uppercase text-[#1C1917]">
             Order Confirmed & Received!

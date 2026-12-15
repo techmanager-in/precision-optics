@@ -69,7 +69,7 @@ export const ContactUsPage: React.FC<ContactUsPageProps> = ({ onNavigateHome }) 
                   <span className="text-[#C85A1B]">WITH PRECISION OPTICS</span>
                 </h1>
                 <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                  Established in 1969, Precision Optics delivers clinical optometry excellence and authorized luxury eyewear collections from Paris, Milan, and Tokyo.
+                  Precision Optics delivers clinical optometry excellence and authorized luxury eyewear collections from Paris, Milan, and Tokyo across our Delhi NCR flagship boutiques.
                 </p>
               </div>
 
@@ -91,8 +91,8 @@ export const ContactUsPage: React.FC<ContactUsPageProps> = ({ onNavigateHome }) 
                   </div>
                   <div>
                     <h3 className="font-bold text-[#1C1917] uppercase">Optical Helpline</h3>
-                    <p className="text-stone-700">+91 (0120) 498-1969 / +91 98100 12345</p>
-                    <p className="text-[10px] text-stone-400">Mon - Sun: 10:00 AM - 08:30 PM IST</p>
+                    <p className="text-stone-700">+91 99102 97515 / +91 98100 12345</p>
+                    <p className="text-[10px] text-stone-400">Mon - Sun: 10:30 AM - 09:00 PM IST</p>
                   </div>
                 </div>
 
@@ -102,8 +102,8 @@ export const ContactUsPage: React.FC<ContactUsPageProps> = ({ onNavigateHome }) 
                   </div>
                   <div>
                     <h3 className="font-bold text-[#1C1917] uppercase">Flagship Optical Boutique</h3>
-                    <p className="text-stone-700">JMD Arcade, Sector 104, Noida, NCR Delhi 201304</p>
-                    <p className="text-[10px] text-stone-400">With full Zeiss 3D diagnostic lab & luxury vault</p>
+                    <p className="text-stone-700">JMD Arcade, B-101, Hazipur, Sector 104, Noida, Uttar Pradesh 201304</p>
+                    <p className="text-[10px] text-stone-400">With full Zeiss 3D diagnostic lab &amp; luxury vault</p>
                   </div>
                 </div>
               </div>

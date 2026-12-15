@@ -264,7 +264,7 @@ function SignupContent() {
         {/* Atelier Crest Pill */}
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF3EB] border border-[#E8DCCF] text-[10px] font-extrabold uppercase tracking-widest text-[#C86A28] mb-4">
           <Award className="w-3 h-3 text-[#C86A28]" />
-          <span>ESTD. 1969 • ATELIER PATRON MEMBERSHIP</span>
+          <span>ATELIER PATRON MEMBERSHIP</span>
         </div>
 
         {/* Title */}

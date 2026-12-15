@@ -76,7 +76,7 @@ export async function GET() {
     };
 
     const general = settingsMap["general"] || {
-      storeName: "Precision Optics (Estd. 1969)",
+      storeName: "Precision Optics",
       tagline: "Luxury Eyewear & Clinical Optometry Atelier",
       email: "concierge@precisionoptics.in",
       phone: "+91 98100 12345",

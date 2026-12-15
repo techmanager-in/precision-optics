@@ -73,7 +73,7 @@ export default function AdminDashboardPage() {
             Executive Command Center
           </h1>
           <p className="text-xs text-stone-500">
-            Precision Optics (Estd. 1969) Luxury Eyewear & Laboratory Analytics
+            Precision Optics Luxury Eyewear & Laboratory Analytics
           </p>
         </div>
         <button

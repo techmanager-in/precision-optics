@@ -7,7 +7,7 @@ import { AuthModal } from "@/components/auth/AuthModal";
 import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
-  title: "Precision Optics (Estd. 1969) | Luxury Eyewear & Clinical Optometry",
+  title: "Precision Optics | Luxury Eyewear & Clinical Optometry",
   description:
     "Authorized luxury eyewear boutique & clinical eye care institution. Official retailer for Cartier, Tom Ford, GAST, Ray-Ban Meta, Lindberg Titanium, and Zeiss progressive lenses.",
 };

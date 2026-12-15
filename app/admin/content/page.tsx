@@ -149,7 +149,7 @@ export default function AdminContentPage() {
 
   // Content state
   const [marqueeText, setMarqueeText] = useState(
-    "OFFICIAL LUXURY RETAILER FOR CARTIER, MAYBACH, GAST, LINDBERG TITANIUM & ZEISS VISION • COMPLIMENTARY INSURED PAN-INDIA TRANSIT • ESTD. 1969"
+    "OFFICIAL LUXURY RETAILER FOR CARTIER, MAYBACH, GAST, LINDBERG TITANIUM & ZEISS VISION • COMPLIMENTARY INSURED PAN-INDIA TRANSIT"
   );
   const [heroHeading, setHeroHeading] = useState("Architectural Titanium & Haute Lunetterie");
   const [heroSubheading, setHeroSubheading] = useState(

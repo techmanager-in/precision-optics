@@ -454,7 +454,7 @@ export default function CheckoutPage() {
                 Precision Optics
               </div>
               <div className="text-[9px] tracking-[0.3em] uppercase text-stone-500 font-medium">
-                Estd. 1969 • Atelier
+                Luxury Eyewear Atelier
               </div>
             </Link>
 

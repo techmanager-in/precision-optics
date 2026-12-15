@@ -312,7 +312,7 @@ function AccountDashboardContent() {
           </div>
 
           <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FAF7F2] border border-[#E8DCCF] text-[10px] font-extrabold uppercase tracking-widest text-[#C86A28] mb-3">
-            ESTD. 1969 • ATELIER VERIFICATION
+            ATELIER VERIFICATION
           </div>
 
           <h1 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 tracking-tight mb-2">
@@ -959,7 +959,7 @@ function AccountDashboardContent() {
           <div className="bg-[#2A1E17] text-[#FAF7F2] rounded-3xl p-6 sm:p-10 shadow-lg relative overflow-hidden">
             <div className="relative z-10 max-w-xl space-y-4">
               <span className="text-[10px] font-extrabold tracking-widest uppercase text-[#C86A28] bg-white/10 px-3 py-1 rounded-full inline-block">
-                ESTD. 1969 • ATELIER PRIVILEGE CLUB
+                ATELIER PRIVILEGE CLUB
               </span>
               <h3 className="text-2xl sm:text-4xl font-serif font-bold text-white tracking-tight">
                 VIP Platinum Patron Privileges

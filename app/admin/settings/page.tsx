@@ -46,7 +46,7 @@ function AdminSettingsContent() {
 
   // General store settings state
   const [generalConfig, setGeneralConfig] = useState({
-    storeName: "Precision Optics (Estd. 1969)",
+    storeName: "Precision Optics",
     tagline: "Luxury Eyewear & Clinical Optometry Atelier",
     email: "concierge@precisionoptics.in",
     phone: "+91 98100 12345",
